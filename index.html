@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">✓</span><div><strong>DayFlow</strong><small>Daily Task Manager</small></div></div>
+      <nav>
+        <button class="nav-link active" data-filter="all">▦ <span>Dashboard</span></button>
+        <button class="nav-link" data-filter="pending">◷ <span>Pending Tasks</span></button>
+        <button class="nav-link" data-filter="completed">✓ <span>Completed Tasks</span></button>
+      </nav>
+      <div class="sidebar-note"><strong>Stay focused.</strong><p>Small steps every day lead to big results.</p></div>
+      <div class="sidebar-footer">MCA-306 · Minor Project</div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div><p class="eyebrow">YOUR PERSONAL WORKSPACE</p><h1 id="pageTitle">Dashboard</h1></div><div class="today" id="todayLabel"></div></header>
+      <section class="welcome"><div><p class="eyebrow light">MAKE TODAY COUNT</p><h2>Plan your day.<br>Finish what matters.</h2><p>Keep your tasks clear and your progress visible.</p></div><div class="welcome-icon">✓</div></section>
+      <section class="stats">
+        <article class="stat-card"><span>Total Tasks</span><strong id="totalCount">0</strong><small>All tasks</small></article>
+        <article class="stat-card"><span>Completed</span><strong id="completedCount">0</strong><small>Tasks finished</small></article>
+        <article class="stat-card"><span>Pending</span><strong id="pendingCount">0</strong><small>Still to do</small></article>
+        <article class="stat-card"><span>Due Today</span><strong id="todayCount">0</strong><small>Today's focus</small></article>
+      </section>
+      <section class="task-panel">
+        <div class="panel-heading"><div><p class="eyebrow">TASK ORGANIZER</p><h2 id="listHeading">Your Tasks</h2></div><button class="primary-btn" id="addTaskBtn">＋ Add New Task</button></div>
+        <div class="toolbar"><input id="searchInput" type="search" placeholder="Search tasks..."><select id="priorityFilter"><option value="all">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select></div>
+        <div id="taskList" class="task-list"></div>
+        <p id="emptyState" class="empty-state">No tasks here yet. Add a task to get started.</p>
+      </section>
+      <footer>Daily Task Manager · Your tasks are stored in this browser.</footer>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <form class="task-form" id="taskForm">
+      <div class="form-heading"><div><p class="eyebrow">TASK DETAILS</p><h2 id="formTitle">Add a Task</h2></div><button type="button" class="close-btn" id="closeModal">×</button></div>
+      <label>Task name<input id="taskName" maxlength="80" required placeholder="e.g. Complete project report"></label>
+      <label>Description<textarea id="taskDescription" rows="3" maxlength="240" placeholder="Add a short note (optional)"></textarea></label>
+      <div class="form-row"><label>Due date<input id="taskDate" type="date" required></label><label>Priority<select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></label></div>
+      <div class="form-actions"><button type="button" class="secondary-btn" id="cancelBtn">Cancel</button><button type="submit" class="primary-btn">Save Task</button></div>
+      <p id="formError" class="form-error" role="alert"></p>
+    </form>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
